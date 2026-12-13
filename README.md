@@ -1,9 +1,7 @@
 # XGBoost for Regression Predictive Modeling and Time Series Analysis
 
 This repo contains the code provided by the authors as Jupyter Notebooks, and the code I use to work through its examples. As much as possible I do everything with polars dataframes, marimo notebooks,
-and plotly visualizations. I also use the latest versions of all required libraries and will spell then
-out in the notebook for each book chapter.
-
+and plotly visualizations. I also use the latest versions of all required libraries.
 
 ## About the book
 XGBoost offers a powerful solution for regression and time series analysis, enabling you to build accurate and efficient predictive models. In this book, the authors draw on their combined experience of 40+ years in the semiconductor industry to help you harness the full potential of XGBoost, from understanding its core concepts to implementing real-world applications.
@@ -19,7 +17,7 @@ This book covers the following exciting features:
 **Following is what you need for this book:**
 This book is for data scientists, machine learning practitioners, analysts, and professionals interested in predictive modeling and time series analysis. Basic coding knowledge and familiarity with Python, GitHub, and other DevOps tools are required.
 
-With the following software and hardware list you can run all code files present in the book (Chapter 1-13).
+With the following software list you can run all code files present in the book (Chapter 1-13).
 
 ### Software List (what I use as of December 13, 2026)
 
@@ -62,62 +60,21 @@ This repository includes code and supplementary resources for the chapters in th
 
 This repository serves as a companion to the book, helping practitioners and researchers deepen their understanding of XGBoost.
 
-## Setup and Installation
-
-To get started, clone this repository and install the dependencies listed in the `xgboostenv.yml` file.
-
-### Step 1: Clone the Repository
-
-```bash
-git clone https://github.com/your-username/XGBoost-for-Regression-Predictive-Modeling-and-Time-Series-Analysis.git
-cd XGBoost-for-Regression-Predictive-Modeling-and-Time-Series-Analysis
-```
-
-### Step 2: Create and Activate the Conda Environment
-
-Use the provided Conda environment file to set up the required dependencies.
-
-```bash
-conda env create -f xgboostenv.yml
-conda activate xgboostenv
-```
-
-This environment will install all necessary libraries, including XGBoost, scikit-learn, and other dependencies required to run the code in this repository.
-
 ### Chapter-Specific Environment for Chapter 10
 
 Please note that **Chapter 10** has additional or specific dependencies that require a separate environment setup. Follow the instructions in the `ch10` folder's README or setup script to create and activate this specialized environment.
 
 ## Repository Structure
 
-Each chapter directory (`ch2`, `ch4`, etc.) corresponds to a chapter in the book and contains the relevant code and datasets.
+Each chapter directory (`ch02`, `ch04`, etc.) corresponds to a chapter in the book and contains the relevant code and datasets.
 
-- `ch2`, `ch4`, `ch5`, ... : Chapter directories with practical examples and exercises
+- `ch02`, `ch04`, `ch05`, ... : Chapter directories with practical examples and exercises
 - `ch10`: Contains additional setup instructions specific to Chapter 10, please refer to Chapter10_Environment_Setup_Instructions.txt file for setting up  the python enviroment
-- `xgboostenv.yml`: Conda environment file for installing dependencies for most chapters
 - `LICENSE`: License information for the repository
 
 ## Usage
 
-Each chapter's code can be executed individually. Here’s how to get started:
-
-1. Navigate to the desired chapter folder:
-   ```bash
-   cd ch2
-   ```
-
-2. Run the scripts or Jupyter notebooks within the folder to follow along with the book’s examples.
-
-### Example
-
-For a quick example of running the code in Chapter 2:
-
-1. Open the Jupyter Notebook in `ch2`:
-   ```bash
-   jupyter notebook ch2/notebook_name.ipynb
-   ```
-
-2. Execute the cells to see the results and experiment with the parameters.
+Each chapter's code can be executed individually. 
 
 ## Authors
 
