@@ -25,7 +25,7 @@ With the following software and hardware list you can run all code files present
 
 | Software | My Versions | Book Versions |
 | --- | --- | --- |
-| Python | 3.15.2 | 2.9 |
+| Python | 3.15.2 | 3.9 |
 | XGBoost | 3.4.1 | 1.7.3 |
 | scikit-learn | 1.18.1 | 1.2.2 |
 | numpy | 2.5.5 | 1.21.5 |
