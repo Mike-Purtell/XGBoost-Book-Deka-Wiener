@@ -22,16 +22,17 @@ This book is for data scientists, machine learning practitioners, analysts, and 
 With the following software and hardware list you can run all code files present in the book (Chapter 1-13).
 
 ### Software List (what I use as of December 13, 2026)
-- Python (3.15.2)
-- XGBoost (3.4.1)
-- sklearn (1.18.1)
-- scipy (1.18.1)
-- numpy (2.5.5)
-- marimo notebook (0.23.0)
-- polars (2.2.0)
-- plotly (7.2)
-- VS-Code (1.149)
 
+| Software | My Versions | Book Versions |
+| --- | --- | --- |
+| Python | 3.15.2 | 2.9 |
+| XGBoost | 3.4.1 | 1.7.3 |
+| scikit-learn | 1.18.1 | 1.2.2 |
+| numpy | 2.5.5 | 1.21.5 |
+| marimo notebook | 0.23.0 | not used |
+| polars | 2.2.0 | not used |
+| plotly | 7.2 | not used |
+| VS-Code | 1.149 | not used |
 
 ## The Book's Authors
 **Partha Pritam Deka** is a data science leader with 15+ years of experience in semiconductor supply chain and manufacturing. As a senior staff engineer at Intel, he has led AI and machine learning teams, achieving significant cost savings and optimizations. He and his team developed a computer vision system that improved Intel’s logistics, earning CSCMP Innovation Award finalist recognition. An active AI community member, Partha is a senior IEEE member and speaker at Intel’s AI Everywhere conference. He also reviews for NeurIPS, contributing to AI and analytics in semiconductor manufacturing.
