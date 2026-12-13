@@ -21,12 +21,16 @@ This book is for data scientists, machine learning practitioners, analysts, and 
 
 With the following software and hardware list you can run all code files present in the book (Chapter 1-13).
 
-### Software and Hardware List
-
-| Chapter  | Software required                                                                    | OS required                        |
-| -------- | -------------------------------------------------------------------------------------| -----------------------------------|
-|  	1-13	   |   			Python 3.8+  Jupyter Notebook| Windows, Mac OS X, and Linux (Any) |
-|       1-13| Jupyter Notebook| Windows, Mac OS X, and Linux (Any) |
+### Software List (what I use as of December 13, 2026)
+- Python (3.15.2)
+- XGBoost (3.4.1)
+- sklearn (1.18.1)
+- scipy (1.18.1)
+- numpy (2.5.5)
+- marimo notebook (0.23.0)
+- polars (2.2.0)
+- plotly (7.2)
+- VS-Code (1.149)
 
 
 ## The Book's Authors
