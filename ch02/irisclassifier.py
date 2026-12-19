@@ -203,14 +203,16 @@ def _(irisdata):
 
 @app.cell
 def _(training_data):
-    training_data.shape
+    training_data  # show dataframe with marimo dataframe explorer
     return
 
 
-@app.cell
-def _(testing_data):
-    testing_data.head()
-    return
+app._unparsable_cell(
+    r"""
+    testing_data   show dataframe with marimo dataframe explorer
+    """,
+    name="_"
+)
 
 
 @app.cell(hide_code=True)
@@ -228,7 +230,7 @@ def _(training_data):
         'petal length (cm)','petal width (cm)'
     ]]
 
-    X_train   # show dataframe with marimo dataframe explorer
+    X_train    # show dataframe with marimo dataframe explorer
     return (X_train,)
 
 
