@@ -59,8 +59,22 @@ def _(pl):
     # load the California Housing dataset from scikit-learn
     from sklearn import datasets
 
+    # housing is <class 'sklearn.utils._bunch.Bunch'>
     housing = datasets.fetch_california_housing(as_frame=False)
-    housingX = pl.DataFrame(housing["data"], schema=housing["feature_names"])
+    housingX = (
+        pl.DataFrame(housing["data"], schema=housing["feature_names"])
+        .with_columns(
+            pl.col('MedInc').cast(pl.Float32),
+            pl.col('HouseAge').cast(pl.UInt8),
+            pl.col('AveRooms').cast(pl.Float32),
+            pl.col('AveBedrms').cast(pl.Float32),
+            pl.col('Population').cast(pl.UInt32),
+            pl.col('AveOccup').cast(pl.Float32),
+            pl.col('Latitude').cast(pl.Float32),
+            pl.col('Longitude').cast(pl.Float32)    
+
+        )
+    )
     housingy = pl.Series("MedHouseVal", housing["target"])
     return housingX, housingy
 
@@ -90,12 +104,15 @@ def _(mo):
 @app.cell
 def _(housingy, px):
     graphy = px.histogram(
-        housingy.to_frame(),
+        housingy.to_frame(),   # convert polars series to a dataframe for plotting
         x="MedHouseVal",
         title="Distribution of California housing values",
         color_discrete_sequence=["grey"],
-        template="plotly_white"
+        template="plotly_white",
+        nbins=51
     )
+    graphy.update_traces(marker_line_color="black", marker_line_width=2)
+    graphy.update_layout(bargap=0)
     graphy
     return
 
@@ -110,27 +127,118 @@ def _(mo):
 
 
 @app.cell
-def _(housingX, px):
-    graphx = px.scatter_matrix(
-        housingX,
-        dimensions=housingX.columns,
-        title="California housing feature relationships",
-        template="plotly_white"
+def _(go, housingX, make_subplots):
+    _features = housingX.columns
+    graphx = make_subplots(
+        rows=len(_features),
+        cols=len(_features),
+        shared_xaxes=False,
+        shared_yaxes=False,
+        horizontal_spacing=0.025,
+        vertical_spacing=0.025,
     )
+
+    # use every 2nd row for plotting to reduce data size and avoid marimo error
+    _plot_data = housingX[::2]  
+    for _row, _y_feature in enumerate(_features, start=1):
+        for _col, _x_feature in enumerate(_features, start=1):
+            if _row == _col:
+                graphx.add_trace(
+                    go.Histogram(
+                        x=housingX[_x_feature].to_numpy(),
+                        nbinsx=50,
+                        marker={
+                            "color": "grey",
+                            "line": {"color": "black", "width": 1},
+                        },
+                        showlegend=False,
+                    ),
+                    row=_row,
+                    col=_col,
+                )
+            else:
+                graphx.add_trace(
+                    go.Scattergl(
+                        x=_plot_data[_x_feature].to_numpy(),
+                        y=_plot_data[_y_feature].to_numpy(),
+                        mode="markers",
+                        marker={"color": "grey", "size": 3, "opacity": 0.35},
+                        showlegend=False,
+                    ),
+                    row=_row,
+                    col=_col,
+                )
+
+    graphx.update_layout(
+        title="California housing feature relationships",
+        template="plotly_white",
+        height=1200,
+        width=1200,
+    )
+    for _row, _y_feature in enumerate(_features, start=1):
+        for _col, _x_feature in enumerate(_features, start=1):
+            graphx.update_xaxes(
+                showticklabels=_row == len(_features),
+                title_text=_x_feature if _row == len(_features) else "",
+                row=_row, col=_col,
+            )
+            graphx.update_yaxes(
+                showticklabels=_col == 1,
+                title_text=_y_feature if _col == 1 else "",
+                row=_row, col=_col,
+            )
     graphx
     return
 
 
 @app.cell
-def _(housingX, housingy, px):
+def _(go, housingX, housingy, make_subplots):
+    def housing_scatter_matrix(data, title):
+        features = data.columns
+        plot_data = data[::10]
+        fig = make_subplots(
+            rows=len(features),
+            cols=len(features),
+            horizontal_spacing=0.025,
+            vertical_spacing=0.025,
+        )
+
+        for row, y_feature in enumerate(features, start=1):
+            for col, x_feature in enumerate(features, start=1):
+                if row == col:
+                    trace = go.Histogram(
+                        x=data[x_feature].to_numpy(),
+                        nbinsx=50,
+                        marker={"color": "grey", "line": {"color": "black", "width": 1}},
+                        showlegend=False,
+                    )
+                else:
+                    trace = go.Scattergl(
+                        x=plot_data[x_feature].to_numpy(),
+                        y=plot_data[y_feature].to_numpy(),
+                        mode="markers",
+                        marker={"color": "grey", "size": 3, "opacity": 0.35},
+                        showlegend=False,
+                    )
+                fig.add_trace(trace, row=row, col=col)
+                fig.update_xaxes(
+                    showticklabels=row == len(features),
+                    title_text=x_feature if row == len(features) else "",
+                    row=row, col=col,
+                )
+                fig.update_yaxes(
+                    showticklabels=col == 1,
+                    title_text=y_feature if col == 1 else "",
+                    row=row, col=col,
+                )
+
+        fig.update_layout(title=title, template="plotly_white", height=1200, width=1200)
+        return fig
+
     housingxy = housingX.hstack(housingy.to_frame())
-    graphxy = px.scatter_matrix(
-        housingxy,
-        dimensions=housingxy.columns,
-        title="Housing features and target relationships",
-        template="plotly_white"
-    )
+    graphxy = housing_scatter_matrix(housingxy, "Housing features and target relationships")
     graphxy
+
     return
 
 
