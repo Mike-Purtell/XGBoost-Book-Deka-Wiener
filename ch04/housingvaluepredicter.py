@@ -429,6 +429,9 @@ def _(go, np, y_score, y_test):
         title="Modeled values versus actual values",
         xaxis_title="Actual housing value",
         yaxis_title="Predicted housing value",
+        template="plotly_white",
+        height=600,
+        width=600,
     )
     modeled_actual
     return
@@ -472,13 +475,14 @@ def _(X_testResiduals):
 @app.cell
 def _(X_test, X_testResiduals, go, make_subplots):
     residual_fig = make_subplots(
-        rows=1,
-        cols=8,
+        rows=2,
+        cols=4,
         subplot_titles=X_test.columns,
         horizontal_spacing=0.02,
     )
     _residual_values = X_testResiduals["MedHouseVal"].to_numpy()
-    for _column, _feature_name in enumerate(X_test.columns, start=1):
+
+    for _index, _feature_name in enumerate(X_test.columns):
         residual_fig.add_trace(
             go.Scatter(
                 x=X_testResiduals[_feature_name].to_numpy(),
@@ -487,13 +491,15 @@ def _(X_test, X_testResiduals, go, make_subplots):
                 marker={"color": "grey", "opacity": 0.5},
                 showlegend=False,
             ),
-            row=1,
-            col=_column,
+            row=_index // 4 + 1,
+            col=_index % 4 + 1,
         )
+
     residual_fig.update_layout(
         title="Residuals by housing feature",
-        height=400,
-        width=1600,
+        height=800,
+        width=1200,
+        template="plotly_white",
     )
     residual_fig
     return
