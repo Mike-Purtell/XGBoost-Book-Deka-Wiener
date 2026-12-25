@@ -1,12 +1,12 @@
 # XGBoost for Regression Predictive Modeling and Time Series Analysis
 
-Companion repository for *XGBoost for Regression Predictive Modeling and Time Series Analysis* by Partha Pritam Deka and Joyce Weiner.
+Companion repository for *XGBoost for Regression Predictive Modeling and Time Series Analysis* by Partha Pritam Deka and Joyce Weiner, published in December 2024.
 
 ## Contents
 
 Each chapter directory (`ch02`, `ch04`, etc.) contains:
 - **`.ipynb` files**: Original Jupyter notebooks from the book (pandas, matplotlib, seaborn)
-- **`.py` files**: Marimo notebooks with polars and plotly (created ~3 years after book release with updates for deprecated features)
+- **`.py` files**: Marimo notebooks with polars and plotly, created 2 years after book release in December 2026 with updates for deprecated features)
 
 **Note:** Chapter 10 requires additional environment setup—see `ch10` folder.
 
