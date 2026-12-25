@@ -21,6 +21,3 @@ Each chapter directory (`ch02`, `ch04`, etc.) contains:
 | polars | 2.2.0 |
 | plotly | 7.2 |
 
-## License
-
-See LICENSE file.
