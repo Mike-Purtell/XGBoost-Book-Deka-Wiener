@@ -12,12 +12,13 @@ Each chapter directory (`ch02`, `ch04`, etc.) contains:
 
 ## Software
 
-| Library | Version |
-| --- | --- |
-| Python | 3.15.2 |
-| XGBoost | 3.4.1 |
-| scikit-learn | 1.18.1 |
-| marimo | 0.23.0 |
-| polars | 2.2.0 |
-| plotly | 7.2 |
+| Library | Current | Book |
+| --- | --- | --- |
+| Python | 3.15.2 | 3.9 |
+| XGBoost | 3.4.1 | 1.7.3 |
+| scikit-learn | 1.18.1 | 1.2.2 |
+| numpy | 2.5.5 | 1.21.5 |
+| marimo | 0.23.0 | — |
+| polars | 2.2.0 | — |
+| plotly | 7.2 | — |
 
