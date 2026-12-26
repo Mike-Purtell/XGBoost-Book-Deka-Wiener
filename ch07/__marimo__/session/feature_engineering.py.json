@@ -1,0 +1,3018 @@
+{
+  "version": "1",
+  "metadata": {
+    "marimo_version": "0.26.1",
+    "script_metadata_hash": null
+  },
+  "cells": [
+    {
+      "id": "Hbol",
+      "code_hash": "1d0db38904205bec4d6f6f6a1f6cec3e",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "MJUe",
+      "code_hash": "2e753c8efaca5335d6497f452fafd9cb",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "vblA",
+      "code_hash": "97965587d9404132a26c9d8b3a994f52",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"chapter-7\">Chapter 7</h3>\n<h3 id=\"fearture-engineering-with-the-housing-price-dataset\">Fearture Engineering with the Housing Price Dataset</h3>\n<span class=\"paragraph\">This notebook is a companion to the book XGBoost for Regression Predictive Modeling and Time Series Analysis. This chapter is a hands on guide for feature enineering designed to give you experience with exploratory data anslysis and different feature engineering techniques</span>\n<h3 id=\"citing-some-the-sources-i-took-some-inspiration-from\">Citing some the sources I took some inspiration from</h3>\n<ul>\n<li><a href=\"https://www.kaggle.com/pmarcelino/comprehensive-data-exploration-with-python\" rel=\"noopener noreferrer\" target=\"_blank\">Comprehensive data exploration with Python</a> - Kaggle kernel</li>\n<li><a href=\"https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/\" rel=\"noopener noreferrer\" target=\"_blank\">kaggle Houysing price prediction</a> - Kaggle kernel</li>\n<li><a href=\"https://intel.udemy.com/organization/search/?src=ukw&amp;q=Deploying+machine+learning+models\" rel=\"noopener noreferrer\" target=\"_blank\">Deploying Machine Learnin models</a> - Online Course</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "bkHC",
+      "code_hash": "f0968825e2c75a59876a63667bb045ad",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"feature-engineering-with-the-housing-price-dataset\">Feature Engineering with the housing Price dataset</h3>\n<span class=\"paragraph\">The house price data is available here -<a href=\"https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data\" rel=\"noopener noreferrer\" target=\"_blank\">housing_price_data</a></span>\n<h4 id=\"citation-for-this-dataset-dean-de-cock2011-ames-iowa-alternative-to-the-boston-housing-data-as-an-end-of-semester-regression-project-journal-of-statistics-education-193-doi-10108010691898201111889627\">Citation for this dataset: <code>Dean De Cock(2011) Ames, Iowa: Alternative to the Boston Housing Data as an End of Semester Regression Project, Journal of Statistics Education, 19:3, DOI: 10.1080/10691898.2011.11889627.</code></h4>\n<ul>\n<li>importing dependencies</li>\n<li>loading the data into <code>polars</code></li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lEQa",
+      "code_hash": "d2a5116854b7a58252808293d5126fc8",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "PKri",
+      "code_hash": "ca80d6d4084bdfcb5cf8271f32e7fa78",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='PKri-0' random-id='7a836d24-39b4-a7b9-b8ca-fc1eca7d5752'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;Id&#92;&quot;:1,&#92;&quot;MSSubClass&#92;&quot;:60,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;65&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:8450,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;CollgCr&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2003,&#92;&quot;YearRemodAdd&#92;&quot;:2003,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;196&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:706,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:150,&#92;&quot;TotalBsmtSF&#92;&quot;:856,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:856,&#92;&quot;2ndFlrSF&#92;&quot;:854,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1710,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:2,&#92;&quot;MSSubClass&#92;&quot;:20,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;80&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:9600,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;FR2&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;Veenker&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Feedr&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:6,&#92;&quot;OverallCond&#92;&quot;:8,&#92;&quot;YearBuilt&#92;&quot;:1976,&#92;&quot;YearRemodAdd&#92;&quot;:1976,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;CBlock&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;ALQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:978,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:284,&#92;&quot;TotalBsmtSF&#92;&quot;:1262,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1262,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1262,&#92;&quot;BsmtFullBath&#92;&quot;:0,&#92;&quot;BsmtHalfBath&#92;&quot;:1,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:3,&#92;&quot;MSSubClass&#92;&quot;:60,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;68&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:11250,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;CollgCr&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2001,&#92;&quot;YearRemodAdd&#92;&quot;:2002,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;162&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Mn&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:486,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:434,&#92;&quot;TotalBsmtSF&#92;&quot;:920,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:920,&#92;&quot;2ndFlrSF&#92;&quot;:866,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1786,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:4,&#92;&quot;MSSubClass&#92;&quot;:70,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;60&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:9550,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Corner&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;Crawfor&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:1915,&#92;&quot;YearRemodAdd&#92;&quot;:1970,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;Wd Sdng&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;Wd Shng&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;BrkTil&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;ALQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:216,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:540,&#92;&quot;TotalBsmtSF&#92;&quot;:756,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:961,&#92;&quot;2ndFlrSF&#92;&quot;:756,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1717,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:1},{&#92;&quot;Id&#92;&quot;:5,&#92;&quot;MSSubClass&#92;&quot;:60,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;84&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:14260,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;FR2&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NoRidge&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:8,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2000,&#92;&quot;YearRemodAdd&#92;&quot;:2000,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;350&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Av&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:655,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:490,&#92;&quot;TotalBsmtSF&#92;&quot;:1145,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1145,&#92;&quot;2ndFlrSF&#92;&quot;:1053,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:2198,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:6,&#92;&quot;MSSubClass&#92;&quot;:50,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;85&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:14115,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;Mitchel&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1.5Fin&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:5,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:1993,&#92;&quot;YearRemodAdd&#92;&quot;:1995,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;Wood&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:732,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:64,&#92;&quot;TotalBsmtSF&#92;&quot;:796,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:796,&#92;&quot;2ndFlrSF&#92;&quot;:566,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1362,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:1},{&#92;&quot;Id&#92;&quot;:7,&#92;&quot;MSSubClass&#92;&quot;:20,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;75&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:10084,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;Somerst&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:8,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2004,&#92;&quot;YearRemodAdd&#92;&quot;:2005,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;Stone&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;186&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Av&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:1369,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:317,&#92;&quot;TotalBsmtSF&#92;&quot;:1686,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1694,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1694,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:8,&#92;&quot;MSSubClass&#92;&quot;:60,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:10382,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Corner&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NWAmes&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;PosN&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:6,&#92;&quot;YearBuilt&#92;&quot;:1973,&#92;&quot;YearRemodAdd&#92;&quot;:1973,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;HdBoard&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;HdBoard&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;Stone&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;240&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;CBlock&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Mn&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;ALQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:859,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;BLQ&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:32,&#92;&quot;BsmtUnfSF&#92;&quot;:216,&#92;&quot;TotalBsmtSF&#92;&quot;:1107,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1107,&#92;&quot;2ndFlrSF&#92;&quot;:983,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:2090,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:9,&#92;&quot;MSSubClass&#92;&quot;:50,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RM&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;51&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:6120,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;OldTown&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Artery&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1.5Fin&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:1931,&#92;&quot;YearRemodAdd&#92;&quot;:1950,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;Wd Shng&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;BrkTil&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:0,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:952,&#92;&quot;TotalBsmtSF&#92;&quot;:952,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;FuseF&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1022,&#92;&quot;2ndFlrSF&#92;&quot;:752,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1774,&#92;&quot;BsmtFullBath&#92;&quot;:0,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2},{&#92;&quot;Id&#92;&quot;:10,&#92;&quot;MSSubClass&#92;&quot;:190,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;50&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:7420,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Corner&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;BrkSide&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Artery&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Artery&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;2fmCon&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1.5Unf&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:5,&#92;&quot;OverallCond&#92;&quot;:6,&#92;&quot;YearBuilt&#92;&quot;:1939,&#92;&quot;YearRemodAdd&#92;&quot;:1950,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;BrkTil&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:851,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:140,&#92;&quot;TotalBsmtSF&#92;&quot;:991,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1077,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1077,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:1}&#93;&quot;' data-total-rows='1460' data-total-columns='81' data-max-columns='50' data-banner-text='&quot;Only showing 50 of 81 columns.&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;Id&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;MSSubClass&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;MSZoning&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotFrontage&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;Street&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Alley&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotShape&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LandContour&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Utilities&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotConfig&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LandSlope&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Neighborhood&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Condition1&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Condition2&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BldgType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;HouseStyle&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;OverallQual&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;OverallCond&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;YearBuilt&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;YearRemodAdd&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;RoofStyle&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;RoofMatl&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Exterior1st&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Exterior2nd&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MasVnrType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MasVnrArea&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;ExterQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;ExterCond&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Foundation&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtCond&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtExposure&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtFinType1&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtFinSF1&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtFinType2&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtFinSF2&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtUnfSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;TotalBsmtSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;Heating&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;HeatingQC&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;CentralAir&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Electrical&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;1stFlrSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;2ndFlrSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;LowQualFinSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;GrLivArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtFullBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtHalfBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;FullBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;HalfBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BedroomAbvGr&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;KitchenAbvGr&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;KitchenQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;TotRmsAbvGrd&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;Functional&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Fireplaces&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;FireplaceQu&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageYrBlt&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageFinish&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageCars&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;GarageArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;GarageQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageCond&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;PavedDrive&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;WoodDeckSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;OpenPorchSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;EnclosedPorch&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;3SsnPorch&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;ScreenPorch&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;PoolArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;PoolQC&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Fence&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MiscFeature&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MiscVal&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;MoSold&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;YrSold&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;SaleType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;SaleCondition&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;SalePrice&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Xref",
+      "code_hash": "f3f3fd507385a6e478c7a1638751a6bc",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"first-foremost-separate-dataset-into-train-and-test\">First &amp; Foremost: <code>Separate dataset into train and test</code></h1>\n<span class=\"paragraph\">It is critical to separate our data intro training and testing set at the beginning. While engineering features some of the techniques learn the parameters from the data, its import to learn the parameters from the train set only, if we learn from the whole dataset then we are leaking informastion from the train dataset to the test</span>\n<span class=\"paragraph\">Some of the feature engineering techniques we will learn from the train set are below</span>\n<ul>\n<li>mean</li>\n<li>mode</li>\n<li>category frequency</li>\n<li>and category to number mappings</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "SFPL",
+      "code_hash": "9f988b1e0c5c94465893c64cd186b1b9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[[1314, 79], [146, 79]]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "BYtC",
+      "code_hash": "55d2061a509fc28fd3678adbba4f2910",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h1 id=\"performing-feature-engineering\">Performing feature Engineering</h1>\n<span class=\"paragraph\">Some of the feature engineering techinques dicussed below will handle the following :</span>\n<ul>\n<li>Missing values</li>\n<li>Temporal variables</li>\n<li>putting variables in <code>similar scale</code></li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RGSE",
+      "code_hash": "ac9ef29946b660d43d76703b8055a39d",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"handling-missing-values-for-categorical-variables\">Handling <code>Missing values</code> for <code>categorical variables</code></h2>\n<span class=\"paragraph\">We will perform the following steps</span>\n<ul>\n<li>Replace missing variable with the string \"missing\" for those variables with a lot of missing data</li>\n<li>Replace missing values with the most frequent category for those variables with few missing observations</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Kclp",
+      "code_hash": "8898a290ad39819e7ac0884116c06182",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/html": "<marimo-ui-element object-id='Kclp-0' random-id='ce66c7de-a7c0-d212-d8a6-e019a8722810'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;20&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;73&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:8925,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;HLS&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;Timber&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:8,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2007,&#92;&quot;YearRemodAdd&#92;&quot;:2007,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Av&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:16,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:1450,&#92;&quot;TotalBsmtSF&#92;&quot;:1466,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1466,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1466,&#92;&quot;BsmtFullBath&#92;&quot;:0,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2,&#92;&quot;HalfBath&#92;&quot;:0},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;20&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;72&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:10007,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NAmes&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:5,&#92;&quot;OverallCond&#92;&quot;:7,&#92;&quot;YearBuilt&#92;&quot;:1959,&#92;&quot;YearRemodAdd&#92;&quot;:2006,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;HdBoard&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;HdBoard&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;54&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;CBlock&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;ALQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:806,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:247,&#92;&quot;TotalBsmtSF&#92;&quot;:1053,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1053,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1053,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:1,&#92;&quot;HalfBath&#92;&quot;:1},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;120&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;61&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:7658,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NridgHt&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;TwnhsE&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:9,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2005,&#92;&quot;YearRemodAdd&#92;&quot;:2005,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Hip&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;412&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:456,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:1296,&#92;&quot;TotalBsmtSF&#92;&quot;:1752,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1752,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1752,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2,&#92;&quot;HalfBath&#92;&quot;:0},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;20&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:16196,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR3&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Low&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;SawyerW&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:1998,&#92;&quot;YearRemodAdd&#92;&quot;:1998,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:1443,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:39,&#92;&quot;TotalBsmtSF&#92;&quot;:1482,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1494,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1494,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2,&#92;&quot;HalfBath&#92;&quot;:0},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;20&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;100&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:10175,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NAmes&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:6,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:1964,&#92;&quot;YearRemodAdd&#92;&quot;:1964,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;HdBoard&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;Plywood&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;272&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;CBlock&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;BLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:490,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:935,&#92;&quot;TotalBsmtSF&#92;&quot;:1425,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1425,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1425,&#92;&quot;BsmtFullBath&#92;&quot;:0,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2,&#92;&quot;HalfBath&#92;&quot;:0},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;120&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;65&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:8769,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Corner&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NridgHt&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;TwnhsE&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:9,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2008,&#92;&quot;YearRemodAdd&#92;&quot;:2008,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Hip&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;766&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;GLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:1540,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:162,&#92;&quot;TotalBsmtSF&#92;&quot;:1702,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1702,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1702,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:1,&#92;&quot;HalfBath&#92;&quot;:1},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;20&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;122&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:11923,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Corner&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;CollgCr&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:9,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:2007,&#92;&quot;YearRemodAdd&#92;&quot;:2007,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;VinylSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:0,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:1800,&#92;&quot;TotalBsmtSF&#92;&quot;:1800,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Ex&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1800,&#92;&quot;2ndFlrSF&#92;&quot;:0,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1800,&#92;&quot;BsmtFullBath&#92;&quot;:0,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2,&#92;&quot;HalfBath&#92;&quot;:0},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;90&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;67&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:8777,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;Edwards&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Feedr&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;Duplex&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;1.5Fin&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:5,&#92;&quot;OverallCond&#92;&quot;:7,&#92;&quot;YearBuilt&#92;&quot;:1900,&#92;&quot;YearRemodAdd&#92;&quot;:2003,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;MetalSd&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;CBlock&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;ALQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:1084,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:188,&#92;&quot;TotalBsmtSF&#92;&quot;:1272,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1272,&#92;&quot;2ndFlrSF&#92;&quot;:928,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:2200,&#92;&quot;BsmtFullBath&#92;&quot;:2,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:2,&#92;&quot;HalfBath&#92;&quot;:2},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;70&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RM&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:5100,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;Grvl&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;Reg&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;OldTown&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:8,&#92;&quot;OverallCond&#92;&quot;:7,&#92;&quot;YearBuilt&#92;&quot;:1925,&#92;&quot;YearRemodAdd&#92;&quot;:1996,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Hip&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;Stucco&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;Wd Shng&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;None&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;0&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;PConc&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:0,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;Unf&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:0,&#92;&quot;BsmtUnfSF&#92;&quot;:588,&#92;&quot;TotalBsmtSF&#92;&quot;:588,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;Fa&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:833,&#92;&quot;2ndFlrSF&#92;&quot;:833,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:1666,&#92;&quot;BsmtFullBath&#92;&quot;:0,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:1,&#92;&quot;HalfBath&#92;&quot;:0},{&#92;&quot;MSSubClass&#92;&quot;:&#92;&quot;60&#92;&quot;,&#92;&quot;MSZoning&#92;&quot;:&#92;&quot;RL&#92;&quot;,&#92;&quot;LotFrontage&#92;&quot;:&#92;&quot;80&#92;&quot;,&#92;&quot;LotArea&#92;&quot;:16692,&#92;&quot;Street&#92;&quot;:&#92;&quot;Pave&#92;&quot;,&#92;&quot;Alley&#92;&quot;:&#92;&quot;NA&#92;&quot;,&#92;&quot;LotShape&#92;&quot;:&#92;&quot;IR1&#92;&quot;,&#92;&quot;LandContour&#92;&quot;:&#92;&quot;Lvl&#92;&quot;,&#92;&quot;Utilities&#92;&quot;:&#92;&quot;AllPub&#92;&quot;,&#92;&quot;LotConfig&#92;&quot;:&#92;&quot;Inside&#92;&quot;,&#92;&quot;LandSlope&#92;&quot;:&#92;&quot;Gtl&#92;&quot;,&#92;&quot;Neighborhood&#92;&quot;:&#92;&quot;NWAmes&#92;&quot;,&#92;&quot;Condition1&#92;&quot;:&#92;&quot;RRAn&#92;&quot;,&#92;&quot;Condition2&#92;&quot;:&#92;&quot;Norm&#92;&quot;,&#92;&quot;BldgType&#92;&quot;:&#92;&quot;1Fam&#92;&quot;,&#92;&quot;HouseStyle&#92;&quot;:&#92;&quot;2Story&#92;&quot;,&#92;&quot;OverallQual&#92;&quot;:7,&#92;&quot;OverallCond&#92;&quot;:5,&#92;&quot;YearBuilt&#92;&quot;:1978,&#92;&quot;YearRemodAdd&#92;&quot;:1978,&#92;&quot;RoofStyle&#92;&quot;:&#92;&quot;Gable&#92;&quot;,&#92;&quot;RoofMatl&#92;&quot;:&#92;&quot;CompShg&#92;&quot;,&#92;&quot;Exterior1st&#92;&quot;:&#92;&quot;Plywood&#92;&quot;,&#92;&quot;Exterior2nd&#92;&quot;:&#92;&quot;Plywood&#92;&quot;,&#92;&quot;MasVnrType&#92;&quot;:&#92;&quot;BrkFace&#92;&quot;,&#92;&quot;MasVnrArea&#92;&quot;:&#92;&quot;184&#92;&quot;,&#92;&quot;ExterQual&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;ExterCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;Foundation&#92;&quot;:&#92;&quot;CBlock&#92;&quot;,&#92;&quot;BsmtQual&#92;&quot;:&#92;&quot;Gd&#92;&quot;,&#92;&quot;BsmtCond&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;BsmtExposure&#92;&quot;:&#92;&quot;No&#92;&quot;,&#92;&quot;BsmtFinType1&#92;&quot;:&#92;&quot;BLQ&#92;&quot;,&#92;&quot;BsmtFinSF1&#92;&quot;:790,&#92;&quot;BsmtFinType2&#92;&quot;:&#92;&quot;LwQ&#92;&quot;,&#92;&quot;BsmtFinSF2&#92;&quot;:469,&#92;&quot;BsmtUnfSF&#92;&quot;:133,&#92;&quot;TotalBsmtSF&#92;&quot;:1392,&#92;&quot;Heating&#92;&quot;:&#92;&quot;GasA&#92;&quot;,&#92;&quot;HeatingQC&#92;&quot;:&#92;&quot;TA&#92;&quot;,&#92;&quot;CentralAir&#92;&quot;:&#92;&quot;Y&#92;&quot;,&#92;&quot;Electrical&#92;&quot;:&#92;&quot;SBrkr&#92;&quot;,&#92;&quot;1stFlrSF&#92;&quot;:1392,&#92;&quot;2ndFlrSF&#92;&quot;:1392,&#92;&quot;LowQualFinSF&#92;&quot;:0,&#92;&quot;GrLivArea&#92;&quot;:2784,&#92;&quot;BsmtFullBath&#92;&quot;:1,&#92;&quot;BsmtHalfBath&#92;&quot;:0,&#92;&quot;FullBath&#92;&quot;:3,&#92;&quot;HalfBath&#92;&quot;:1}&#93;&quot;' data-total-rows='1314' data-total-columns='79' data-max-columns='50' data-banner-text='&quot;Only showing 50 of 79 columns.&quot;' data-pagination='true' data-page-size='10' data-field-types='&#91;&#91;&quot;MSSubClass&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MSZoning&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotFrontage&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;Street&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Alley&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotShape&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LandContour&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Utilities&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LotConfig&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;LandSlope&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Neighborhood&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Condition1&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Condition2&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BldgType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;HouseStyle&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;OverallQual&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;OverallCond&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;YearBuilt&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;YearRemodAdd&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;RoofStyle&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;RoofMatl&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Exterior1st&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Exterior2nd&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MasVnrType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MasVnrArea&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;ExterQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;ExterCond&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Foundation&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtCond&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtExposure&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtFinType1&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtFinSF1&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtFinType2&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;BsmtFinSF2&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtUnfSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;TotalBsmtSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;Heating&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;HeatingQC&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;CentralAir&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Electrical&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;1stFlrSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;2ndFlrSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;LowQualFinSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;GrLivArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtFullBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BsmtHalfBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;FullBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;HalfBath&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;BedroomAbvGr&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;KitchenAbvGr&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;KitchenQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;TotRmsAbvGrd&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;Functional&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Fireplaces&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;FireplaceQu&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageYrBlt&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageFinish&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageCars&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;GarageArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;GarageQual&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;GarageCond&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;PavedDrive&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;WoodDeckSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;OpenPorchSF&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;EnclosedPorch&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;3SsnPorch&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;ScreenPorch&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;PoolArea&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;PoolQC&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;Fence&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MiscFeature&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;MiscVal&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;MoSold&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;YrSold&quot;,&#91;&quot;integer&quot;,&quot;i64&quot;&#93;&#93;,&#91;&quot;SaleType&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;,&#91;&quot;SaleCondition&quot;,&#91;&quot;string&quot;,&quot;str&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='true' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "emfo",
+      "code_hash": "278e91c1883fbb87c1b73244d53995a1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "application/json": "[]"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Hstk",
+      "code_hash": "0a15b42f282fd09269aca7419a9f1970",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "nWHF",
+      "code_hash": "e70b5c4f94dd575aed8900b437738b6e",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `for_missing_string` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_nWHF_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">for_missing_string</span><span class=\"p\">)</span>\n<span class=\"w\">          </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'for_missing_string' is not defined</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_nWHF_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"n\">for_missing_string</span><span class=\"p\">)</span>\n<span class=\"w\">          </span><span class=\"pm\">^^^^^^^^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'for_missing_string' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "iLit",
+      "code_hash": "2409905da0438374fa64dab5bd4571d7",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ZHCJ",
+      "code_hash": "0f2a89b632ff41b2d3229079d0e39d38",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ROlb",
+      "code_hash": "de63553e88ffbc102bf9ca3230db91c2",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "qnkX",
+      "code_hash": "29a1d14f85ce4c78f8d86661fc3d9dcc",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TqIu",
+      "code_hash": "79849df506fa235de6bbb69985ec015b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Vxnm",
+      "code_hash": "3c530aee1a274b588ff8a8dc689bfe84",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"handling-missing-values-for-numerical-variables\">Handling <code>Missing values</code> for <code>numerical variables</code></h2>\n<ul>\n<li>first, creating a new binary indicator variable</li>\n<li>second, replacing missing values with the mean value in the original variables</li>\n</ul></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "DnEU",
+      "code_hash": "17fb0516deed40a65736ec19b8f9e10a",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ulZA",
+      "code_hash": "3308f78c19d63c7735aae8c9b9d42aa2",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "ecfG",
+      "code_hash": "4c765d704b7ffbfaf6d604bc07502d0a",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "Pvdt",
+      "code_hash": "b88de2f9ce5086b27505a14cb946a51e",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `vars_num_na` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_Pvdt_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">vars_num_na</span><span class=\"p\">}</span>\n<span class=\"w\">                                                  </span><span class=\"pm\">^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'vars_num_na' is not defined</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_Pvdt_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">vars_num_na</span><span class=\"p\">}</span>\n<span class=\"w\">                                                  </span><span class=\"pm\">^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'vars_num_na' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "ZBYS",
+      "code_hash": "ce74b84f9b474dc362e238c85065d6d4",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `vars_num_na` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_ZBYS_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_test</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">vars_num_na</span><span class=\"p\">}</span>\n<span class=\"w\">                                                 </span><span class=\"pm\">^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'vars_num_na' is not defined</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_ZBYS_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_test</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">vars_num_na</span><span class=\"p\">}</span>\n<span class=\"w\">                                                 </span><span class=\"pm\">^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'vars_num_na' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "aLJB",
+      "code_hash": "aab1057787aee7678d16ec6a7107deea",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `X_train` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_aLJB_.py\"</span>, line <span class=\"m\">3</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train</span><span class=\"p\">[[</span><span class=\"s2\">\"LotFrontage_na\"</span><span class=\"p\">,</span> <span class=\"s2\">\"MasVnrArea_na\"</span><span class=\"p\">,</span> <span class=\"s2\">\"GarageYrBlt_na\"</span><span class=\"p\">]]</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">()</span>\n<span class=\"w\">    </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_aLJB_.py\"</span>, line <span class=\"m\">3</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train</span><span class=\"p\">[[</span><span class=\"s2\">\"LotFrontage_na\"</span><span class=\"p\">,</span> <span class=\"s2\">\"MasVnrArea_na\"</span><span class=\"p\">,</span> <span class=\"s2\">\"GarageYrBlt_na\"</span><span class=\"p\">]]</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">()</span>\n<span class=\"w\">    </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "nHfw",
+      "code_hash": "32dda9748911b995458a62b728ef9af9",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"handling-numerical-varibles-with-some-transformations\">Handling <code>numerical varibles with some transformations</code></h2>\n<h3 id=\"performing-log-transform\">Performing <code>Log transform</code></h3>\n<span class=\"paragraph\">We will perform log transformstion on the postive numerical variables for which the distribution is not normal( <a href=\"https://github.com/PacktPublishing/XGBoost-for-Regression-Predictive-Modeling-and-Time-Series-Analysis/blob/partha1/ch7/exploratory_data_analysis.ipynb\" rel=\"noopener noreferrer\" target=\"_blank\">https://github.com/PacktPublishing/XGBoost-for-Regression-Predictive-Modeling-and-Time-Series-Analysis/blob/partha1/ch7/exploratory_data_analysis.ipynb</a>)</span>\n<span class=\"paragraph\">This will tranform these variables to be more Gaussian-like distribution. Please refer the data description to learn more on these variables - <a href=\"https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=data_description.txt\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=data_description.txt</a></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xXTn",
+      "code_hash": "60ab782cc225e5ad57ddf785c87ef13a",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'column' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "AjVT",
+      "code_hash": "cf89b2d3dfa2732b70b0e437f54896a0",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "pHFh",
+      "code_hash": "de8e7725e208b80d3b90ecbb5be50cd2",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'column' was defined by another cell",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "NCOB",
+      "code_hash": "9a405d124763382663885a307acd576d",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `log_trans` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_NCOB_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">log_trans</span><span class=\"p\">}</span>\n<span class=\"w\">                                                  </span><span class=\"pm\">^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'log_trans' is not defined</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_NCOB_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">log_trans</span><span class=\"p\">}</span>\n<span class=\"w\">                                                  </span><span class=\"pm\">^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'log_trans' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "aqbW",
+      "code_hash": "b1feb629a232ccf0814f97b639868c7f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `log_trans` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_aqbW_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_test</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">log_trans</span><span class=\"p\">}</span>\n<span class=\"w\">                                                 </span><span class=\"pm\">^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'log_trans' is not defined</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_aqbW_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"p\">{</span><span class=\"n\">var</span><span class=\"p\">:</span> <span class=\"n\">X_test</span><span class=\"p\">[</span><span class=\"n\">var</span><span class=\"p\">]</span><span class=\"o\">.</span><span class=\"n\">is_null</span><span class=\"p\">()</span><span class=\"o\">.</span><span class=\"n\">sum</span><span class=\"p\">()</span> <span class=\"k\">for</span> <span class=\"n\">var</span> <span class=\"ow\">in</span> <span class=\"n\">log_trans</span><span class=\"p\">}</span>\n<span class=\"w\">                                                 </span><span class=\"pm\">^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'log_trans' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "TRpd",
+      "code_hash": "682b594d6ee6eb40ddcbb67c4a000734",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"apply-log-scale-on-target\">Apply Log scale on Target</h2></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TXez",
+      "code_hash": "cf4c6c6b1adddb1097e9b7d3366e21a8",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `y_train` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_TXez_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">y_train_log</span> <span class=\"o\">=</span> <span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">log</span><span class=\"p\">(</span><span class=\"n\">y_train</span><span class=\"p\">)</span>\n<span class=\"w\">                         </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'y_train' is not defined</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_TXez_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">y_train_log</span> <span class=\"o\">=</span> <span class=\"n\">np</span><span class=\"o\">.</span><span class=\"n\">log</span><span class=\"p\">(</span><span class=\"n\">y_train</span><span class=\"p\">)</span>\n<span class=\"w\">                         </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'y_train' is not defined</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "dNNg",
+      "code_hash": "aba56c5d892c1e374e3bed9f80494733",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"handling-skewed-variables-by-transforming-into-binary-variables\">Handling <code>skewed variables by transforming into binary variables</code></h3>\n<span class=\"paragraph\">As dicussed in the exploratory data analysis notebook, we will transform the skewed variables into binary variables.</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yCnT",
+      "code_hash": "ef613e9c81cefcdff54e450ff002213b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'column' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wlCL",
+      "code_hash": "9577a5935875f941a9f898bf60f955e7",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kqZH",
+      "code_hash": "80359d69093e33da0fe751766e6a39b1",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'column' was defined by another cell",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "wAgl",
+      "code_hash": "33a7e5cc3b7e02f606cc6fc7c2c35b32",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"scaling-features\">Scaling features</h2>\n<span class=\"paragraph\">For most linear machine learning models (except decision tree based models) we need to scale features. Here we will perform min max scaling.\nPlease read about Min max scaler here if you are not already familiar with it - <a href=\"https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html\" rel=\"noopener noreferrer\" target=\"_blank\">https://scikit-learn.org/stable/modules/generated/sklearn.preprocessing.MinMaxScaler.html</a></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "rEll",
+      "code_hash": "35c43511f02e6834b728c87d7938fa23",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `X_train` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_rEll_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train_num</span> <span class=\"o\">=</span> <span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">vars_num</span><span class=\"p\">]</span>\n<span class=\"w\">                  </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_rEll_.py\"</span>, line <span class=\"m\">2</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train_num</span> <span class=\"o\">=</span> <span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">vars_num</span><span class=\"p\">]</span>\n<span class=\"w\">                  </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "dGlV",
+      "code_hash": "171db695835dc4a5faf4f9598ecf7772",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `X_test` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_dGlV_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_test_num</span> <span class=\"o\">=</span> <span class=\"n\">X_test</span><span class=\"p\">[</span><span class=\"n\">vars_num</span><span class=\"p\">]</span>\n<span class=\"w\">                 </span><span class=\"pm\">^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_test' is not defined. Did you mean: 'X_test_1'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_dGlV_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_test_num</span> <span class=\"o\">=</span> <span class=\"n\">X_test</span><span class=\"p\">[</span><span class=\"n\">vars_num</span><span class=\"p\">]</span>\n<span class=\"w\">                 </span><span class=\"pm\">^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_test' is not defined. Did you mean: 'X_test_1'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "SdmI",
+      "code_hash": "d0c4b1cefb89c7ab8b635bc67292eb39",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "lgWD",
+      "code_hash": "a91c83599ec467c1a963a3a8b58dc4ac",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "yOPj",
+      "code_hash": "a9c4c762754c6d7de940fd6e00d94fab",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fwwy",
+      "code_hash": "eda489e69aa15bb96d435e757014213f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "LJZf",
+      "code_hash": "996f13eb46c09ede7047d1bd074529d2",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"handling-temporal-variables\">Handling <code>Temporal variables</code></h2>\n<span class=\"paragraph\">As dicussed in the previous data exploration notebook there are three temporal variables:</span>\n<ul>\n<li>GarageYrBlt: Year garage was built</li>\n<li>YearBuilt: Original construction date</li>\n<li>YearRemodAdd: Remodel date</li>\n</ul>\n<span class=\"paragraph\">For these variables, we will capture the difference in time between these variables and the year in which the house was sold</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "urSm",
+      "code_hash": "60488f5d95c8053b3de32b025e8c6843",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "jxvo",
+      "code_hash": "b99ef631769ba2570a40f7046ea1d065",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test_diff' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train_diff' was defined by another cell",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "mWxS",
+      "code_hash": "ca57becf1aa25cd8a79f0921062ae763",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `X_train` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_mWxS_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s1\">'Original table: '</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"p\">(</span><span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">row</span><span class=\"p\">,</span> <span class=\"n\">col</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">row</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">col</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"s1\">'YrSold'</span><span class=\"p\">,</span> <span class=\"s1\">'YearBuilt'</span><span class=\"p\">,</span> <span class=\"s1\">'YearRemodAdd'</span><span class=\"p\">,</span> <span class=\"s1\">'GarageYrBlt'</span><span class=\"p\">]))</span>\n<span class=\"w\">    </span><span class=\"pm\">~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_mWxS_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;genexpr&gt;</span>\n<span class=\"w\">    </span><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s1\">'Original table: '</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"p\">(</span><span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">row</span><span class=\"p\">,</span> <span class=\"n\">col</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">row</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">col</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"s1\">'YrSold'</span><span class=\"p\">,</span> <span class=\"s1\">'YearBuilt'</span><span class=\"p\">,</span> <span class=\"s1\">'YearRemodAdd'</span><span class=\"p\">,</span> <span class=\"s1\">'GarageYrBlt'</span><span class=\"p\">]))</span>\n<span class=\"w\">                                </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_mWxS_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s1\">'Original table: '</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"p\">(</span><span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">row</span><span class=\"p\">,</span> <span class=\"n\">col</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">row</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">col</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"s1\">'YrSold'</span><span class=\"p\">,</span> <span class=\"s1\">'YearBuilt'</span><span class=\"p\">,</span> <span class=\"s1\">'YearRemodAdd'</span><span class=\"p\">,</span> <span class=\"s1\">'GarageYrBlt'</span><span class=\"p\">]))</span>\n<span class=\"w\">    </span><span class=\"pm\">~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_mWxS_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;genexpr&gt;</span>\n<span class=\"w\">    </span><span class=\"nb\">print</span><span class=\"p\">(</span><span class=\"s1\">'Original table: '</span><span class=\"p\">,</span> <span class=\"o\">*</span><span class=\"p\">(</span><span class=\"n\">X_train</span><span class=\"p\">[</span><span class=\"n\">row</span><span class=\"p\">,</span> <span class=\"n\">col</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">row</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"mi\">0</span><span class=\"p\">]</span> <span class=\"k\">for</span> <span class=\"n\">col</span> <span class=\"ow\">in</span> <span class=\"p\">[</span><span class=\"s1\">'YrSold'</span><span class=\"p\">,</span> <span class=\"s1\">'YearBuilt'</span><span class=\"p\">,</span> <span class=\"s1\">'YearRemodAdd'</span><span class=\"p\">,</span> <span class=\"s1\">'GarageYrBlt'</span><span class=\"p\">]))</span>\n<span class=\"w\">                                </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "CcZR",
+      "code_hash": "95bc55fc7c6d904fb55c1af4eb72f84f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test_diff' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train_diff' was defined by another cell",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YWSi",
+      "code_hash": "d3a640136fd2b038e142cd020d240212",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `X_train_diff` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_YWSi_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train_diff</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">()</span>\n<span class=\"w\">    </span><span class=\"pm\">^^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train_diff' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_YWSi_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train_diff</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">()</span>\n<span class=\"w\">    </span><span class=\"pm\">^^^^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train_diff' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "zlud",
+      "code_hash": "0926f9ef6d27a7aa187d8801e366239c",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h2 id=\"transforming-categorical-variables\">Transforming <code>Categorical variables</code></h2>\n<span class=\"paragraph\">We will apply order mappings according to order or related quality etc. Please refer data description here -<a href=\"https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=data_description.txt\" rel=\"noopener noreferrer\" target=\"_blank\">https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques/data?select=data_description.txt</a></span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "tZnO",
+      "code_hash": "36e8a61f055369886cef5953ab7769ac",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "xvXZ",
+      "code_hash": "397af22208927b3e58dd1a65c062acee",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `X_train` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_xvXZ_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train</span><span class=\"p\">[[</span><span class=\"s2\">\"ExterQual\"</span><span class=\"p\">,</span> <span class=\"s2\">\"map_ExterQual\"</span><span class=\"p\">,</span><span class=\"s2\">\"BsmtQual\"</span><span class=\"p\">,</span><span class=\"s2\">\"map_BsmtQual\"</span><span class=\"p\">,</span><span class=\"s2\">\"FireplaceQu\"</span><span class=\"p\">,</span><span class=\"s2\">\"map_FireplaceQu\"</span><span class=\"p\">]]</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">()</span>\n<span class=\"w\">    </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_xvXZ_.py\"</span>, line <span class=\"m\">1</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">X_train</span><span class=\"p\">[[</span><span class=\"s2\">\"ExterQual\"</span><span class=\"p\">,</span> <span class=\"s2\">\"map_ExterQual\"</span><span class=\"p\">,</span><span class=\"s2\">\"BsmtQual\"</span><span class=\"p\">,</span><span class=\"s2\">\"map_BsmtQual\"</span><span class=\"p\">,</span><span class=\"s2\">\"FireplaceQu\"</span><span class=\"p\">,</span><span class=\"s2\">\"map_FireplaceQu\"</span><span class=\"p\">]]</span><span class=\"o\">.</span><span class=\"n\">head</span><span class=\"p\">()</span>\n<span class=\"w\">    </span><span class=\"pm\">^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'X_train' is not defined. Did you mean: 'X_train_1'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "CLip",
+      "code_hash": "55695fff7cb179a1e95a6a6ec4e3039f",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "YECM",
+      "code_hash": "f440a0ec4940d3a91dbcd5a7020fb302",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "cEAS",
+      "code_hash": "cb2860b8e7bbd48ea2f171e2d20d0135",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "iXej",
+      "code_hash": "4d94ff55009b3d1276fe96869e311434",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "EJmg",
+      "code_hash": "04399b140a239a028ee51525705904dd",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"identify-rarelabels-for-rest-of-the-categorical-variables\">Identify rarelabels for rest of the categorical variables`</h3>\n<span class=\"paragraph\">All values of categorical variables that are shared by less than 1% of houses, well be replaced by the string \"Rare\".</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "UmEG",
+      "code_hash": "f504b541b4e85fdba94cf5d6be8dedf0",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "Name `vars_qual` is not defined. It was expected to be defined in ",
+          "traceback": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_UmEG_.py\"</span>, line <span class=\"m\">3</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">vars_qual_all</span>  <span class=\"o\">=</span> <span class=\"n\">vars_qual</span> <span class=\"o\">+</span> <span class=\"p\">[</span><span class=\"n\">var_expose</span><span class=\"p\">]</span> <span class=\"o\">+</span> <span class=\"n\">vars_finish</span> <span class=\"o\">+</span> <span class=\"p\">[</span><span class=\"n\">var_garage</span><span class=\"p\">]</span> <span class=\"o\">+</span> <span class=\"p\">[</span><span class=\"n\">var_fence</span><span class=\"p\">]</span>\n<span class=\"w\">                     </span><span class=\"pm\">^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'vars_qual' is not defined. Did you mean: 'vars_cat'?</span>\n</pre></div>\n</span>"
+        }
+      ],
+      "console": [
+        {
+          "type": "stream",
+          "name": "stderr",
+          "text": "<span class=\"codehilite\"><div class=\"highlight\"><pre><span></span><span class=\"gt\">Traceback (most recent call last):</span>\n  File <span class=\"nb\">\"C:\\Users\\mpurt\\AppData\\Local\\Temp\\marimo_17744\\__marimo__cell_UmEG_.py\"</span>, line <span class=\"m\">3</span>, in <span class=\"n\">&lt;module&gt;</span>\n<span class=\"w\">    </span><span class=\"n\">vars_qual_all</span>  <span class=\"o\">=</span> <span class=\"n\">vars_qual</span> <span class=\"o\">+</span> <span class=\"p\">[</span><span class=\"n\">var_expose</span><span class=\"p\">]</span> <span class=\"o\">+</span> <span class=\"n\">vars_finish</span> <span class=\"o\">+</span> <span class=\"p\">[</span><span class=\"n\">var_garage</span><span class=\"p\">]</span> <span class=\"o\">+</span> <span class=\"p\">[</span><span class=\"n\">var_fence</span><span class=\"p\">]</span>\n<span class=\"w\">                     </span><span class=\"pm\">^^^^^^^^^</span>\n<span class=\"gr\">NameError</span>: <span class=\"n\">name 'vars_qual' is not defined. Did you mean: 'vars_cat'?</span>\n</pre></div>\n</span>",
+          "mimetype": "application/vnd.marimo+traceback"
+        }
+      ]
+    },
+    {
+      "id": "vEBW",
+      "code_hash": "a0a754642b3da642800d5ba231f21c68",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "kLmu",
+      "code_hash": "28c35fb332ce2a426bb2525a2c3beffe",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IpqN",
+      "code_hash": "df13fcc27a41d1f098e3fe7ffedf2d7e",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dxZZ",
+      "code_hash": "aed4428f35f5e1b073ecc9b1d09444b1",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><h3 id=\"encoding-categorical-variables\">Encoding Categorical variables</h3>\n<span class=\"paragraph\">Here, we will transform the strings values in to numbers. Here, we will keep it simple, we will capture the relationship between the label and the target</span>\n<span class=\"paragraph\">In Chapter 8, we will have a comprehensive learning and handson eeperince with various categorical encoding techniques</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "dlnW",
+      "code_hash": "1e3a61f4475fce915e6ab88c14287974",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/plain": ""
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "TTti",
+      "code_hash": "dc8901ce0df2ac823a775131d49e2eff",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_test' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "multiple-defs",
+          "evalue": "The variable 'X_train' was defined by another cell",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        },
+        {
+          "type": "error",
+          "ename": "cycle",
+          "evalue": "This cell is in a cycle",
+          "traceback": []
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "RKFZ",
+      "code_hash": "39c0ea48f4902ab3a30990d59c2c65e7",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IaQp",
+      "code_hash": "08d71b33b42f78f5f9d987387cb66ae0",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "IWgg",
+      "code_hash": "9dc95f15b1d3a6da74021273adf8d46e",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "fCoF",
+      "code_hash": "3a77076bf80e81b46a765bd50ece2ba1",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "LkGn",
+      "code_hash": "a11e0561456dbb7652ec464bdfa76950",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "zVRe",
+      "code_hash": "d2a8858010e0df8f6de1de0a5ce2fa9b",
+      "outputs": [
+        {
+          "type": "error",
+          "ename": "exception",
+          "evalue": "An ancestor raised an exception (MarimoExceptionRaisedError): ",
+          "traceback": null
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "woaO",
+      "code_hash": "a311d0d5fd26ecc1fa04a7867f4429a7",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Here, we can a see monotonic relationship between the variable and the target mean price, higher integer represents higher sale price and lower integer represents lower sale Price</span></span>"
+          }
+        }
+      ],
+      "console": []
+    },
+    {
+      "id": "HnMC",
+      "code_hash": "694e664be267eb8814f41e730b4a57be",
+      "outputs": [
+        {
+          "type": "data",
+          "data": {
+            "text/markdown": "<span class=\"markdown prose dark:prose-invert contents\"><span class=\"paragraph\">Thank you for getting to the end of this notebook. Hopefully this notebook has given a very hands on experince with different feature engineering techniques on different\ntypes of attributes</span></span>"
+          }
+        }
+      ],
+      "console": []
+    }
+  ]
+}
