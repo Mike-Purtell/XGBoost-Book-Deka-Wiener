@@ -46,12 +46,12 @@
     },
     {
       "id": "lEQa",
-      "code_hash": "aba99d7d187837f35cc0794592b78cb7",
+      "code_hash": "3566df99b3e5adda6aae0fe985dc9a0a",
       "outputs": [
         {
           "type": "data",
           "data": {
-            "text/plain": ""
+            "text/html": "<marimo-ui-element object-id='lEQa-0' random-id='2b58c900-305c-f777-115e-5ac250372869'><marimo-table data-initial-value='&#91;&#93;' data-label='null' data-data='&quot;&#91;{&#92;&quot;x0_male&#92;&quot;:0.0,&#92;&quot;x1_red&#92;&quot;:0.0},{&#92;&quot;x0_male&#92;&quot;:1.0,&#92;&quot;x1_red&#92;&quot;:1.0}&#93;&quot;' data-total-rows='2' data-total-columns='2' data-max-columns='50' data-banner-text='&quot;&quot;' data-pagination='false' data-page-size='10' data-field-types='&#91;&#91;&quot;x0_male&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;,&#91;&quot;x1_red&quot;,&#91;&quot;number&quot;,&quot;f64&quot;&#93;&#93;&#93;' data-show-filters='true' data-show-download='true' data-show-search='true' data-show-column-summaries='false' data-show-data-types='true' data-show-page-size-selector='false' data-show-column-explorer='true' data-show-chart-builder='true' data-row-headers='&#91;&#93;' data-hidden-columns='&#91;&#93;' data-has-stable-row-id='false' data-lazy='false' data-preload='false'></marimo-table></marimo-ui-element>"
           }
         }
       ],
@@ -59,7 +59,7 @@
         {
           "type": "stream",
           "name": "stdout",
-          "text": "Polars One Hot Encoding:\n shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Gender_male \u2506 Color_red \u2502\n\u2502 ---         \u2506 ---       \u2502\n\u2502 u8          \u2506 u8        \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0           \u2506 0         \u2502\n\u2502 1           \u2506 1         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\nScikit-learn One Hot Encoding:\n shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 x0_male \u2506 x1_red \u2502\n\u2502 ---     \u2506 ---    \u2502\n\u2502 f64     \u2506 f64    \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0.0     \u2506 0.0    \u2502\n\u2502 1.0     \u2506 1.0    \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\n",
+          "text": "Polars One Hot Encoding:\n shape: (2, 2)\n\u250c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u252c\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2510\n\u2502 Gender_male \u2506 Color_red \u2502\n\u2502 ---         \u2506 ---       \u2502\n\u2502 u8          \u2506 u8        \u2502\n\u255e\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u256a\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2550\u2561\n\u2502 0           \u2506 0         \u2502\n\u2502 1           \u2506 1         \u2502\n\u2514\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2534\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2518\nScikit-learn One Hot Encoding:\n\n",
           "mimetype": "text/plain"
         }
       ]

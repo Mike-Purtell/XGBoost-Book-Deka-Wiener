@@ -1,10 +1,6 @@
 import marimo
 
-__generated_with = "0.26.0"
-# filename categorical_encoding.ipynb
-# author Partha Deka
-# revision 1.0
-# revision history 1.0 - initial script
+__generated_with = "0.25.2"
 app = marimo.App()
 
 
@@ -52,6 +48,7 @@ def _(mo):
     - Weight of Evidence Encoding
     - Engineering Rare Categories
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -65,6 +62,7 @@ def _(mo):
 
     One hot encoding is simple and effective but can expand the feature space, which might introduce redundancy and complicate model training and interpretation.
     """)
+    return
 
 
 @app.cell
@@ -85,13 +83,15 @@ def _(OneHotEncoder, pl, split_rows):
     sk_encoded_df = pl.DataFrame(
         sk_encoded, schema=encoder.get_feature_names_out().tolist()
     )
-    print("Scikit-learn One Hot Encoding:\n", sk_encoded_df)
-    return X_train, X_test
+    print("Scikit-learn One Hot Encoding:\n") # , sk_encoded_df)
+    sk_encoded_df
+    return (X_train,)
 
 
 @app.cell
 def _(X_train):
     print(X_train)
+    return
 
 
 @app.cell(hide_code=True)
@@ -99,6 +99,7 @@ def _(mo):
     mo.md(r"""
     In this example, we demonstrate one hot encoding using Polars and Scikit-learn. Each method effectively encodes categorical variables while highlighting the simplicity and potential redundancy issues of one hot encoding.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -111,6 +112,7 @@ def _(mo):
 
     Below is an example of one hot encoding for the most frequent categories using Polars and Scikit-learn.
     """)
+    return
 
 
 @app.cell
@@ -156,6 +158,7 @@ def _(OneHotEncoder, pl, split_rows):
         schema=encoder_1.get_feature_names_out(['Neighborhood']).tolist(),
     )
     print('Scikit-learn One Hot Encoding of Frequent Categories:\n', sk_encoded_df_1)
+    return
 
 
 @app.cell(hide_code=True)
@@ -166,6 +169,7 @@ def _(mo):
 
     Below is an example of integer encoding using Polars and Scikit-learn.
     """)
+    return
 
 
 @app.cell
@@ -194,6 +198,7 @@ def _(LabelEncoder, pl, split_rows):
     )
     print('Polars Integer Encoding:\n', X_train_2)
     print('Polars Integer Encoding Test Set:\n', X_test_2)
+    return
 
 
 @app.cell(hide_code=True)
@@ -201,6 +206,7 @@ def _(mo):
     mo.md(r"""
     In this example, integer encoding replaces categories with unique integers, making it simple and effective for non-linear models. Unseen test categories are assigned -1.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -213,6 +219,7 @@ def _(mo):
 
     Below is an example of count and frequency encoding using Polars.
     """)
+    return
 
 
 @app.cell
@@ -264,6 +271,7 @@ def _(pl, split_rows):
         .alias('Exterior1st_freq')
     )
     print('Polars Frequency Encoding:\n', X_train_3)
+    return
 
 
 @app.cell(hide_code=True)
@@ -271,6 +279,7 @@ def _(mo):
     mo.md(r"""
     In this example, count and frequency encoding use category counts or frequencies learned from the training set. Unseen test categories receive zero.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -281,6 +290,7 @@ def _(mo):
 
     Below is an example of ordered integer encoding using Polars.
     """)
+    return
 
 
 @app.cell
@@ -349,6 +359,7 @@ def _(pl, px, split_rows):
             'feature': 'Feature',
         },
     )
+    return
 
 
 @app.cell(hide_code=True)
@@ -356,6 +367,7 @@ def _(mo):
     mo.md(r"""
     In this example, ordered integer encoding maps categories to ranks based on the training-set mean target value. The resulting order makes the relationship with the target easy to visualize.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -366,6 +378,7 @@ def _(mo):
 
     Below is an example of mean encoding using Polars.
     """)
+    return
 
 
 @app.cell
@@ -435,6 +448,7 @@ def _(pl, px, split_rows):
             'feature': 'Feature',
         },
     )
+    return
 
 
 @app.cell(hide_code=True)
@@ -442,6 +456,7 @@ def _(mo):
     mo.md(r"""
     In this example, mean encoding replaces each category with its training-set mean target value. Categories absent from the training set remain null in the test set.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -453,6 +468,7 @@ def _(mo):
 
     Below is an example of probability ratio encoding using Polars.
     """)
+    return
 
 
 @app.cell
@@ -531,6 +547,7 @@ def _(pl, px, split_rows):
             'feature': 'Feature',
         },
     )
+    return
 
 
 @app.cell(hide_code=True)
@@ -538,6 +555,7 @@ def _(mo):
     mo.md(r"""
     Smoothing avoids division by zero and provides meaningful ratios for categories with extreme target proportions. Encodings are learned from the training set and applied to both splits.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -548,6 +566,7 @@ def _(mo):
 
     Below is an example of Weight of Evidence encoding using Polars.
     """)
+    return
 
 
 @app.cell
@@ -600,6 +619,7 @@ def _(pl, split_rows):
             X_train_7, X_test_7, _variable, woe_mappings
         )
     print('Weight of Evidence Encoding with Polars:\n', X_train_7.head())
+    return
 
 
 @app.cell(hide_code=True)
@@ -607,6 +627,7 @@ def _(mo):
     mo.md(r"""
     In this example, Weight of Evidence (WoE) values are learned from the training-set target proportions and mapped to both splits.
     """)
+    return
 
 
 @app.cell(hide_code=True)
@@ -617,6 +638,7 @@ def _(mo):
 
     The example below learns the frequency threshold from the training set and applies the same category mapping to both splits.
     """)
+    return
 
 
 @app.cell
@@ -691,6 +713,7 @@ def _(pl, px, split_rows):
     )
     _rare_figure.add_hline(y=0.3, line_color='red')
     _rare_figure
+    return
 
 
 @app.cell(hide_code=True)
@@ -698,6 +721,7 @@ def _(mo):
     mo.md(r"""
     This example groups categories that occur in less than 30% of the training data and applies that same mapping to the test set.
     """)
+    return
 
 
 if __name__ == "__main__":
