@@ -58,8 +58,15 @@ def _():
     import polars as pl
     import numpy as np
     import plotly.express as px
+    import plotly.io as pio
     import sklearn
 
+    pio.templates.default = 'simple_white'
+    pio.defaults.default_width = 800
+    pio.defaults.default_height = 300
+    px.defaults.template = 'simple_white'
+    px.defaults.width = 800
+    px.defaults.height = 300
 
     return np, pl, px
 
@@ -121,7 +128,7 @@ def _(irisarray, irisdata, px):
         x="Species name",
         color="Species name",
         category_orders={"Species name": irisarray["target_names"].tolist()},
-        color_discrete_sequence=px.colors.sequential.Greys[2:5],
+        color_discrete_sequence=['#BACABA'],
         title="Iris species counts",
     )
     return
@@ -154,9 +161,7 @@ def _(feature_columns, irisarray, irisdata, px):
             "Species name": irisarray["target_names"].tolist(),
             "Measurement": feature_columns,
         },
-        color_discrete_sequence=px.colors.sequential.Greys[2:5],
         title="Iris measurements by species",
-        template='plotly_white'
     )
     return
 
@@ -177,9 +182,7 @@ def _(feature_columns, irisarray, irisdata, px):
         dimensions=feature_columns,
         color="Species name",
         category_orders={"Species name": irisarray["target_names"].tolist()},
-        color_discrete_sequence=px.colors.sequential.Greys[2:5],
         title="Iris measurements by species",
-        template='plotly_white'
     )
     return
 

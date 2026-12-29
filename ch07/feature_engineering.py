@@ -67,8 +67,11 @@ def _():
     import joblib
 
     pio.templates.default = "simple_white"
-    px.defaults.width = 600
-    px.defaults.height = 400
+    pio.defaults.default_width = 800
+    pio.defaults.default_height = 300
+    px.defaults.template = "simple_white"
+    px.defaults.width = 800
+    px.defaults.height = 300
     return MinMaxScaler, make_subplots, np, pl, px, train_test_split
 
 
@@ -516,8 +519,7 @@ def _(X_train_5, make_subplots, pl, px):
         )
         _figure.add_trace(_histogram.data[0], row=1, col=_index)
         _figure.update_xaxes(range=[_axis_min, _axis_max], row=1, col=_index)
-    # _figure.update_layout(width=1000, height=300)
-    _figure.update_layout(template='simple_white', width=1000, height=300)
+    _figure.update_layout(width=1000)
     _figure.show()
     return (var_for_log_trans,)
 
@@ -567,7 +569,7 @@ def _(X_train_6, make_subplots, px):
         )
         _figure.add_trace(_histogram.data[0], row=1, col=_index)
         _figure.update_xaxes(range=[_axis_min, _axis_max], row=1, col=_index)
-    _figure.update_layout(template='simple_white', width=1000, height=300)
+    _figure.update_layout(width=1000)
     _figure.show()
     return (log_trans,)
 
@@ -620,7 +622,6 @@ def _(X_train_6, px):
             x=_column,
             nbins=15,
             color_discrete_sequence=['#BACABA'],
-            template='simple_white',
             title=f'Histogram of {_column}',
         ).show()
     return (skewed_vars,)
@@ -659,7 +660,6 @@ def _(X_train_7, px):
             x=_column,
             nbins=15,
             color_discrete_sequence=['#BACABA'],
-            template='simple_white',
             title=f'Histogram of {_column}',
         ).show()
     return
@@ -1124,7 +1124,7 @@ def _(cat_others, df_tmp, make_subplots, pl, px):
             row=_row + 1,
             col=_col + 1,
         )
-    _figure.update_layout(template='simple_white', width=1200, height=250 * _n_rows)
+    _figure.update_layout(width=1200, height=250 * _n_rows)
     _figure.show()
     return
 
@@ -1146,7 +1146,6 @@ def _(X_train, cat_others, np, pl, px, y_train_1):
             tmp,
             x='encode_' + var,
             y='Mean SalePrice',
-            template='simple_white',
             title='encode_' + var,
             color_discrete_sequence=['grey'],
         ).show()

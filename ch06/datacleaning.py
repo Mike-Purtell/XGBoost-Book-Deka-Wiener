@@ -35,9 +35,15 @@ def _():
     import polars as pl
     import numpy as np
     import plotly.express as px
+    import plotly.io as pio
 
+    pio.templates.default = 'simple_white'
+    pio.defaults.default_width = 800
+    pio.defaults.default_height = 300
     px.defaults.template = 'simple_white'
-    return np, pl, px
+    px.defaults.width = 800
+    px.defaults.height = 300
+    return np, pl, pio, px
 
 
 @app.cell
@@ -96,8 +102,7 @@ def _(irisdata, pl, px):
         irisdata.with_columns(pl.col('petal length (cm)').round(0)),
         x='petal length (cm)', 
         # nbins=20, 
-        template='simple_white',
-        width=600, height=400
+        color_discrete_sequence=['#BACABA'],
     )
     return
 
@@ -109,9 +114,7 @@ def _(irisdata, px):
         x='petal length (cm)',
         color='Species',
         nbins=30,
-        color_discrete_sequence=px.colors.sequential.Greys,
-        template='simple_white',
-        width=600, height=400
+        color_discrete_sequence=['#BACABA'],
     )
     return
 

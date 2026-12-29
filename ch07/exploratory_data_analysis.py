@@ -59,12 +59,15 @@ def _():
     import polars.selectors as cs
     import numpy as np
     import plotly.express as px
-    px.defaults.template = 'simple_white'
-    px.defaults.height = 400
-    px.defaults.width = 600
-
     import plotly.graph_objects as go
-    # how to set defaults for graph_obects?
+    import plotly.io as pio
+
+    pio.templates.default = 'simple_white'
+    pio.defaults.default_width = 800
+    pio.defaults.default_height = 300
+    px.defaults.template = 'simple_white'
+    px.defaults.width = 800
+    px.defaults.height = 300
 
     import scipy.stats as stats
 
@@ -130,6 +133,7 @@ def _(data, px):
         nbins=50,
         histnorm='probability density',
         labels={'SalePrice': 'Sale Price'},
+        color_discrete_sequence=['#BACABA'],
     )
     _fig.update_layout(yaxis_title='House Count')
     _fig.show()
@@ -158,6 +162,7 @@ def _(data, np, pl, px):
         x='Log of Sale Price',
         nbins=50,
         histnorm='probability density',
+        color_discrete_sequence=['#BACABA'],
     )
     _fig.update_layout(yaxis_title='House Count')
     _fig.show()
@@ -262,10 +267,9 @@ def _(data, go, vars_missing):
     missing_sorted = dict(sorted(missing.items(), key=lambda item: item[1], reverse=True))
     _fig = go.Figure(go.Bar(x=list(missing_sorted.keys()), y=list(missing_sorted.values())))
     _fig.update_layout(
-        # template='simple_white',
         yaxis_title='Percentage of missing data',
         xaxis={'tickangle': -45},
-        height=600, width=800,
+        height=600,
     )
     for level, color in [(0.90, 'red'), (0.80, 'green'), (0.70, 'yellow'), (0.60, 'yellow'), (0.50, 'yellow')]:
         _fig.add_hline(y=level, line_color=color)
@@ -405,7 +409,7 @@ def _(mo):
 @app.cell
 def _(data, pl, px):
     _tmp = data.group_by('YearBuilt').agg(pl.col('SalePrice').median().alias('Median House Price')).sort('YearBuilt')
-    _fig = px.line(_tmp, x='YearBuilt', y='Median House Price', template='simple_white')
+    _fig = px.line(_tmp, x='YearBuilt', y='Median House Price')
     _fig.show()
     return
 
@@ -654,6 +658,7 @@ def _(cont_vars, data, px):
             data, 
             x=_var, 
             nbins=30, 
+            color_discrete_sequence=['#BACABA'],
         )
         _fig.show()
     return
@@ -697,7 +702,7 @@ def _(cont_vars_1, data, np, pl, px, stats):
             data_copy,
             x=_var,
             nbins=30,
-            color_discrete_sequence=['red'],
+            color_discrete_sequence=['#BACABA'],
         )
         _fig.show()
     return
@@ -768,7 +773,7 @@ def _(data, np, pl, px):
             _data_copy,
             x=_var,
             nbins=30,
-            color_discrete_sequence=['red'],
+            color_discrete_sequence=['#BACABA'],
         ).show()
     return
 

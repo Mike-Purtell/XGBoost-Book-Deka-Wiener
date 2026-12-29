@@ -44,7 +44,12 @@ def _():
     import polars as pl
     import numpy as np
     import plotly.graph_objects as go
+    import plotly.io as pio
     from plotly.subplots import make_subplots
+
+    pio.templates.default = 'simple_white'
+    pio.defaults.default_width = 800
+    pio.defaults.default_height = 300
 
     def regression_plot(actual, predicted, actual_label, predicted_label):
         actual = np.asarray(actual)
@@ -72,11 +77,9 @@ def _():
             )
         )
         figure.update_layout(
-            template='simple_white',
             xaxis_title=actual_label,
             yaxis_title=predicted_label,
             height=600,
-            width=800,
         )
         return figure
 
@@ -456,7 +459,7 @@ def _(X_test, X_testResiduals, go, make_subplots):
         figure.update_xaxes(title_text=column, row=1, col=column_index)
 
     figure.update_yaxes(title_text='Residual', row=1, col=1)
-    figure.update_layout(template='simple_white', height=400, width=1600)
+    figure.update_layout(height=400, width=1600)
     figure
     return
 

@@ -49,7 +49,15 @@ def _():
     import numpy as np
     import plotly.express as px
     import plotly.graph_objects as go
+    import plotly.io as pio
     from plotly.subplots import make_subplots
+
+    pio.templates.default = "simple_white"
+    pio.defaults.default_width = 800
+    pio.defaults.default_height = 300
+    px.defaults.template = "simple_white"
+    px.defaults.width = 800
+    px.defaults.height = 300
 
     return go, make_subplots, np, pl, px
 
@@ -107,8 +115,7 @@ def _(housingy, px):
         housingy.to_frame(),   # convert polars series to a dataframe for plotting
         x="MedHouseVal",
         title="Distribution of California housing values",
-        color_discrete_sequence=["grey"],
-        template="plotly_white",
+        color_discrete_sequence=["#BACABA"],
         nbins=51
     )
     graphy.update_traces(marker_line_color="black", marker_line_width=2)
@@ -148,7 +155,7 @@ def _(go, housingX, make_subplots):
                         x=housingX[_x_feature].to_numpy(),
                         nbinsx=50,
                         marker={
-                            "color": "grey",
+                            "color": "#BACABA",
                             "line": {"color": "black", "width": 1},
                         },
                         showlegend=False,
@@ -171,7 +178,6 @@ def _(go, housingX, make_subplots):
 
     graphx.update_layout(
         title="California housing feature relationships",
-        template="plotly_white",
         height=1200,
         width=1200,
     )
@@ -209,7 +215,7 @@ def _(go, housingX, housingy, make_subplots):
                     trace = go.Histogram(
                         x=data[x_feature].to_numpy(),
                         nbinsx=50,
-                        marker={"color": "grey", "line": {"color": "black", "width": 1}},
+                        marker={"color": "#BACABA", "line": {"color": "black", "width": 1}},
                         showlegend=False,
                     )
                 else:
@@ -232,7 +238,7 @@ def _(go, housingX, housingy, make_subplots):
                     row=row, col=col,
                 )
 
-        fig.update_layout(title=title, template="plotly_white", height=1200, width=1200)
+        fig.update_layout(title=title, height=1200, width=1200)
         return fig
 
     housingxy = housingX.hstack(housingy.to_frame())
@@ -429,7 +435,6 @@ def _(go, np, y_score, y_test):
         title="Modeled values versus actual values",
         xaxis_title="Actual housing value",
         yaxis_title="Predicted housing value",
-        template="plotly_white",
         height=600,
         width=600,
     )
@@ -499,7 +504,6 @@ def _(X_test, X_testResiduals, go, make_subplots):
         title="Residuals by housing feature",
         height=800,
         width=1200,
-        template="plotly_white",
     )
     residual_fig
     return
