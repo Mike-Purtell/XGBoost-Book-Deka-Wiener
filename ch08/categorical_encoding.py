@@ -122,6 +122,8 @@ def _(OneHotEncoder, pl, split_rows):
         'SalePrice': [200000, 250000, 190000, 300000, 210000, 230000, 180000, 320000, 190000, 215000],
     }
     df_1 = pl.DataFrame(data_1)
+
+    print(df_1.sort('SalePrice', descending=True))
     X_train_1, X_test_1 = split_rows(df_1.select('Neighborhood'))
     print(X_train_1)
 
@@ -520,6 +522,7 @@ def _(pl, px, split_rows):
             X_train_6, X_test_6, _variable, mappings_6
         )
     print('Probability Ratio Encoding with Polars:\n', X_train_6.head())
+
 
     _ratio_plot_data = []
     for _encoded_variable in ['Neighborhood_ratio_enc', 'Exterior1st_ratio_enc']:
