@@ -428,7 +428,7 @@ def _():
     end_time = time.perf_counter()
 
     elapsed_time = end_time - start_time
-    print(f"The code executed in {elapsed_time:.5f} seconds")
+    print(f"The code executed in {1e6*elapsed_time:.5f} microseconds")
     return
 
 
