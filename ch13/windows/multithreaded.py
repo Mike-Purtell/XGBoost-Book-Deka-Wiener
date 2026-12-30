@@ -27,7 +27,7 @@ param = {"eta": 0.3, "booster": "gbtree", "nthread": 2}
 housevalue_xgb = xgb.train(param, dtrain)
 train_end = time.time()
 
-print("Training time with 2 threads is :{0:.3f}".format((train_end - train_start) * 10**3), "ms")
+print(f"Training time with 2 threads is : {(train_end - train_start) * 10**3:.3f}", "ms")
 
 train_start = time.time()
 
@@ -35,13 +35,13 @@ param = {"eta": 0.3, "booster": "gbtree", "nthread": 8}
 housevalue_xgb = xgb.train(param, dtrain)
 train_end = time.time()
 
-print("Training time with 8 threads is :{0:.3f}".format((train_end - train_start) * 10**3), "ms")
+print(f"Training time with 8 threads is : {(train_end - train_start) * 10**3:.3f}", "ms")
 
 pred_start = time.time()
 ypred = housevalue_xgb.predict(dtest)
 pred_end = time.time()
 
-print("Prediction time is :{0:.3f}".format((pred_end - pred_start) * 10**3), "ms")
+print(f"Prediction time is : {(pred_end - pred_start) * 10**3:.3f}", "ms")
 
 xgb_r2 = r2_score(y_true=y_test, y_pred= ypred)
-print("XGBoost Rsquared is {0:.2f}".format(xgb_r2))
+print(f"XGBoost Rsquared is {xgb_r2:.2f}")
