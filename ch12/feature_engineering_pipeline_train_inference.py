@@ -1,6 +1,6 @@
 import marimo
 
-__generated_with = '0.25.2'
+__generated_with = "0.25.2"
 app = marimo.App()
 
 
@@ -48,7 +48,6 @@ def _():
     px.defaults.template = 'simple_white'
     px.defaults.width = 800
     px.defaults.height = 350
-
     return (
         ColumnTransformer,
         OneHotEncoder,
@@ -138,7 +137,15 @@ def _(Pipeline, StandardScaler, XGBRegressor, date, np, pl, train_test_split):
 
 
 @app.cell
-def _(go, mean_squared_error, pl, r2_score, time_dates_test, time_y_pred, time_y_test):
+def _(
+    go,
+    mean_squared_error,
+    pl,
+    r2_score,
+    time_dates_test,
+    time_y_pred,
+    time_y_test,
+):
     _time_mse = mean_squared_error(time_y_test, time_y_pred)
     _time_r_squared = r2_score(time_y_test, time_y_pred)
     print(f'Mean Squared Error: {_time_mse}')
@@ -262,12 +269,14 @@ def _(
     _numeric_transformer = Pipeline(
         steps=[
             ('imputer', SimpleImputer(strategy='mean')),
+            # Handle missing values
             ('scaler', StandardScaler()),
         ]
     )
     _categorical_transformer = Pipeline(
         steps=[
             ('imputer', SimpleImputer(strategy='most_frequent')),
+            # Handle missing categorical values
             ('onehot', OneHotEncoder(handle_unknown='ignore')),
         ]
     )
@@ -289,7 +298,7 @@ def _(
 
 
 @app.cell
-def _(go, mean_squared_error, pl, housing_y_pred, housing_y_test):
+def _(go, housing_y_pred, housing_y_test, mean_squared_error, pl):
     _housing_mse = mean_squared_error(housing_y_test, housing_y_pred)
     print(f'Mean Squared Error: {_housing_mse}')
 
@@ -319,5 +328,5 @@ def _(go, mean_squared_error, pl, housing_y_pred, housing_y_test):
     return
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     app.run()
